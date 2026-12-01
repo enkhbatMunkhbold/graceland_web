@@ -99,7 +99,7 @@ function Announcements() {
     if (!churchAnnouncement?.enabled || churchPosters.length < 2) return undefined;
     const interval = window.setInterval(() => {
       setChurchPosterIndex(current => (current + 1) % churchPosters.length);
-    }, 5000);
+    }, 10000);
     return () => window.clearInterval(interval);
   }, [churchAnnouncement?.enabled, churchPosters.length]);
 
