@@ -25,7 +25,7 @@ describe('Prayer', () => {
     jest.clearAllMocks();
   });
 
-  test('submits an anonymous request privately by default', async () => {
+  test('submits an anonymous request publicly by default', async () => {
     render(<Prayer />);
     await waitFor(() => expect(api.getPrayerWall).toHaveBeenCalled());
 
@@ -42,11 +42,13 @@ describe('Prayer', () => {
     await waitFor(() => expect(api.submitPrayerRequest).toHaveBeenCalledWith({
       name: '',
       request_text: 'Please pray for peace.',
-      publication_consent: false,
+      publication_consent: true,
+      website: '',
+      turnstile_token: '',
     }));
   });
 
-  test('submits a trimmed name with explicit publication consent', async () => {
+  test('submits a trimmed name privately when requested', async () => {
     render(<Prayer />);
     await waitFor(() => expect(api.getPrayerWall).toHaveBeenCalled());
 
@@ -64,7 +66,9 @@ describe('Prayer', () => {
     await waitFor(() => expect(api.submitPrayerRequest).toHaveBeenCalledWith({
       name: 'Grace',
       request_text: 'Please pray for my family.',
-      publication_consent: true,
+      publication_consent: false,
+      website: '',
+      turnstile_token: '',
     }));
   });
 });

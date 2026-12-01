@@ -38,8 +38,8 @@ describe('Events Google Calendar integration', () => {
       end_datetime: null,
       location: 'Community Room',
     };
-    jest.spyOn(api, 'getGoogleCalendarEvents').mockResolvedValue([event]);
-    jest.spyOn(api, 'getEvents').mockResolvedValue([localEvent]);
+    jest.spyOn(api, 'getEvents').mockResolvedValue([localEvent, event]);
+    jest.spyOn(api, 'getDailyJobs').mockResolvedValue([]);
 
     render(
       <LanguageProvider>
@@ -56,7 +56,7 @@ describe('Events Google Calendar integration', () => {
     expect(screen.getAllByText(localEvent.title).length).toBeGreaterThan(0);
     expect(screen.getAllByText(event.description).length).toBeGreaterThan(0);
     expect(api.getEvents).toHaveBeenCalled();
-    expect(api.getGoogleCalendarEvents).toHaveBeenCalledWith(
+    expect(api.getEvents).toHaveBeenCalledWith(
       start.getFullYear(),
       start.getMonth() + 1
     );
