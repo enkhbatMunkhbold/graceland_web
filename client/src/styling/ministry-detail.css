@@ -25,8 +25,8 @@
 .ministry-static-images { grid-column: 1; display: flex; flex-direction: column; gap: 2rem; padding-top: 5.5rem; }
 .ministry-static-images .ministry-static-image { display: block; width: 100%; max-width: 320px; height: auto; margin: 0; }
 .men-ministry-article { max-width: 800px; margin: 0 auto; text-align: left; }
-.men-ministry-article p { clear: both; margin: 0 0 1.35rem; text-align: left; }
-.men-ministry-article-row { display: flow-root; }
+.men-ministry-article-section { display: flow-root; margin: 0 0 1.35rem; }
+.men-ministry-article-section p { margin: 0; text-align: left; }
 .men-ministry-article-image { float: left; width: min(31%, 205px) !important; margin: .25rem 1.25rem .75rem 0 !important; }
 .ministry-imported-content h1, .ministry-imported-content h2, .ministry-imported-content h3, .ministry-imported-content h4 { margin: 1.75rem 0 .75rem; color: var(--ministry-ink); line-height: 1.2; }
 .ministry-imported-content p, .ministry-imported-content ul, .ministry-imported-content ol, .ministry-imported-content blockquote, .ministry-imported-content table { margin: 0 0 1rem; }

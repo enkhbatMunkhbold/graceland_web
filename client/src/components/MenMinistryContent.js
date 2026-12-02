@@ -21,12 +21,12 @@ const content = {
   ],
 };
 
-const images = {
-  0: '/images/ministries/men/fathers-fellowship.jpg',
-  1: '/images/ministries/men/navajo-partnership.jpg',
-  3: '/images/ministries/men/navajo-visit.jpg',
-  5: '/images/ministries/men/mens-ministry-gathering.jpg',
-};
+const sections = [
+  { image: '/images/ministries/men/fathers-fellowship.jpg', paragraphs: [0] },
+  { image: '/images/ministries/men/navajo-partnership.jpg', paragraphs: [1, 2] },
+  { image: '/images/ministries/men/navajo-visit.jpg', paragraphs: [3, 4] },
+  { image: '/images/ministries/men/mens-ministry-gathering.jpg', paragraphs: [5, 6] },
+];
 
 function MenMinistryContent() {
   const { language } = useLanguage();
@@ -35,19 +35,19 @@ function MenMinistryContent() {
 
   return (
     <article className="ministry-imported-content men-ministry-article">
-      {paragraphs.map((paragraph, index) => (
-        <p className={images[index] ? 'men-ministry-article-row' : undefined} key={paragraph}>
-          {images[index] && (
-            <img
-              className="men-ministry-article-image"
-              src={images[index]}
-              alt={alt}
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-          {paragraph}
-        </p>
+      {sections.map(section => (
+        <section className="men-ministry-article-section" key={section.image}>
+          <img
+            className="men-ministry-article-image"
+            src={section.image}
+            alt={alt}
+            loading="lazy"
+            decoding="async"
+          />
+          {section.paragraphs.map(index => (
+            <p key={paragraphs[index]}>{paragraphs[index]}</p>
+          ))}
+        </section>
       ))}
     </article>
   );
