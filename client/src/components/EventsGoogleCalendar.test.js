@@ -1,8 +1,8 @@
 import { render, screen, waitFor } from '@testing-library/react';
-import { LanguageProvider } from '../context/LanguageContext';
+import { LanguageProvider, translations } from '../context/LanguageContext';
 import UserContext from '../context/UserContext';
 import { api } from '../services/api';
-import Events from './Events';
+import Events, { getLocalizedActivityTitle } from './Events';
 
 describe('Events Google Calendar integration', () => {
   afterEach(() => {
@@ -64,5 +64,21 @@ describe('Events Google Calendar integration', () => {
     expect(screen.getAllByRole('button', { name: /edit event/i })).toHaveLength(1);
     expect(screen.queryByRole('heading', { name: /upcoming events/i })).toBeNull();
     expect(screen.queryByText('Sunday Service')).toBeNull();
+  });
+
+  test('localizes the standard church activities in both languages', () => {
+    const english = key => translations.en[key];
+    const mongolian = key => translations.mn[key];
+    const titles = [
+      ['Daily Quiet Time', 'Өдөр бүрийн чимээгүй цаг'],
+      ['Morning Prayer', 'Үүрийн залбирал'],
+      ['Evening Prayer', 'Оройн залбирал'],
+      ['Sunday Service', 'Ням гаригийн үйлчлэл'],
+    ];
+
+    titles.forEach(([englishTitle, mongolianTitle]) => {
+      expect(getLocalizedActivityTitle(englishTitle, mongolian)).toBe(mongolianTitle);
+      expect(getLocalizedActivityTitle(mongolianTitle, english)).toBe(englishTitle);
+    });
   });
 });

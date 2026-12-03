@@ -30,6 +30,22 @@ const WEEKDAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const WEEKDAYS_MN = ['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя'];
 const CALENDAR_REFRESH_INTERVAL = 60 * 60 * 1000;
 
+const ACTIVITY_TRANSLATION_KEYS = {
+  'daily quiet time': 'dailyQuietTime',
+  'өдөр бүрийн чимээгүй цаг': 'dailyQuietTime',
+  'morning prayer': 'morningPrayer',
+  'үүрийн залбирал': 'morningPrayer',
+  'evening prayer': 'eveningPrayer',
+  'оройн залбирал': 'eveningPrayer',
+  'sunday service': 'sundayService',
+  'ням гаригийн үйлчлэл': 'sundayService',
+};
+
+export function getLocalizedActivityTitle(title, t) {
+  const translationKey = ACTIVITY_TRANSLATION_KEYS[String(title || '').trim().toLowerCase()];
+  return translationKey ? t(translationKey) : title;
+}
+
 const HOLIDAY_ICONS = {
   newYearsDay: Sparkles,
   mlkDay: Heart,
@@ -64,7 +80,7 @@ function EventLabel({ event, className = '', showTime = false, language = 'en' }
     <span className={`events-event-label ${className}`.trim()}>
       {Icon && <Icon className="events-event-icon" aria-hidden="true" />}
       {startTime && <span className="events-event-label-time">{startTime}</span>}
-      <span className="events-event-label-text">{event.title}</span>
+      <span className="events-event-label-text">{event.displayTitle || event.title}</span>
     </span>
   );
 }
@@ -272,7 +288,10 @@ function Events() {
     events.forEach(event => {
       const key = event.start_datetime.slice(0, 10);
       if (!map[key]) map[key] = [];
-      map[key].push(event);
+      map[key].push({
+        ...event,
+        displayTitle: getLocalizedActivityTitle(event.title, t),
+      });
     });
 
     calendarDays.forEach(day => {
@@ -623,8 +642,8 @@ function Events() {
                                 ].filter(Boolean).join(' ')}
                                 title={
                                   event.isGoogleCalendar
-                                    ? `${formatEventStartTime(event, language) || ''} ${event.title}`.trim()
-                                    : event.title
+                                    ? `${formatEventStartTime(event, language) || ''} ${event.displayTitle || event.title}`.trim()
+                                    : event.displayTitle || event.title
                                 }
                               >
                                 <EventLabel
@@ -716,7 +735,7 @@ function Events() {
                         <li className="events-job-item" key={`${item.itemType}-${item.id}`}>
                           <time>{item.displayTime || t('allDay')}</time>
                           <div className="events-job-copy">
-                            <h4>{item.title}</h4>
+                            <h4>{item.displayTitle || item.title}</h4>
                             {item.location && (
                               <p className="events-job-location">
                                 <MapPin aria-hidden="true" />
