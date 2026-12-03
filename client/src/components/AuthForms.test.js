@@ -8,7 +8,7 @@ import SignUp from './SignUp';
 
 function renderAuthRoute(path, element, contextValue) {
   return render(
-    <LanguageProvider>
+    <LanguageProvider initialLanguage="en">
       <UserContext.Provider value={contextValue}>
         <MemoryRouter initialEntries={[path]}>
           <Routes>

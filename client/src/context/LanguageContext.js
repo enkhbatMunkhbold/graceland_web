@@ -840,8 +840,8 @@ export const translations = {
   }
 };
 
-export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState('en');
+export function LanguageProvider({ children, initialLanguage = 'mn' }) {
+  const [language, setLanguage] = useState(initialLanguage);
 
   const toggleLanguage = () => {
     setLanguage(prev => prev === 'en' ? 'mn' : 'en');

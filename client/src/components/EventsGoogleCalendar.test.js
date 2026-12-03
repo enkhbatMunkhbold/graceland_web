@@ -42,7 +42,7 @@ describe('Events Google Calendar integration', () => {
     jest.spyOn(api, 'getDailyJobs').mockResolvedValue([]);
 
     render(
-      <LanguageProvider>
+      <LanguageProvider initialLanguage="en">
         <UserContext.Provider value={{ user: { is_admin: true } }}>
           <Events />
         </UserContext.Provider>

@@ -21,7 +21,7 @@ describe('Sermons latest YouTube player', () => {
     jest.spyOn(api, 'getLatestYouTubeVideos').mockResolvedValue([latestVideo]);
 
     render(
-      <LanguageProvider>
+      <LanguageProvider initialLanguage="en">
         <Sermons />
       </LanguageProvider>
     );
@@ -64,7 +64,7 @@ describe('Sermons latest YouTube player', () => {
     window.scrollTo = jest.fn();
 
     render(
-      <LanguageProvider>
+      <LanguageProvider initialLanguage="en">
         <Sermons />
       </LanguageProvider>
     );
