@@ -24,7 +24,7 @@
 .ministry-static-copy p { margin: 0 !important; padding: 0 !important; text-align: left !important; }
 .ministry-static-images { grid-column: 1; display: flex; flex-direction: column; gap: 2rem; padding-top: 5.5rem; }
 .ministry-static-images .ministry-static-image { display: block; width: 100%; max-width: 320px; height: auto; margin: 0; }
-.men-ministry-article { max-width: 672px; margin: 0 auto; font-family: Aptos, Calibri, Arial, sans-serif; font-size: 16px; line-height: 1.1583; text-align: left; }
+.men-ministry-article { max-width: 672px; margin: 0 auto; font-family: Aptos, Calibri, Arial, sans-serif; font-size: 18px; line-height: 1.1583; text-align: left; }
 .men-ministry-article-section { display: flow-root; margin: 0 0 .5rem; }
 .men-ministry-article-section p { margin: 0; text-align: left; }
 .men-ministry-article-image { float: left; width: var(--men-ministry-image-width) !important; margin: 0 .75rem 0 0 !important; }
