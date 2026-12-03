@@ -33,6 +33,7 @@ const CALENDAR_REFRESH_INTERVAL = 60 * 60 * 1000;
 const ACTIVITY_TRANSLATION_KEYS = {
   'daily quiet time': 'dailyQuietTime',
   'өдөр бүрийн чимээгүй цаг': 'dailyQuietTime',
+  'чимээгүй цаг': 'dailyQuietTime',
   'morning prayer': 'morningPrayer',
   'үүрийн залбирал': 'morningPrayer',
   'evening prayer': 'eveningPrayer',

@@ -70,7 +70,7 @@ describe('Events Google Calendar integration', () => {
     const english = key => translations.en[key];
     const mongolian = key => translations.mn[key];
     const titles = [
-      ['Daily Quiet Time', 'Өдөр бүрийн чимээгүй цаг'],
+      ['Daily Quiet Time', 'Чимээгүй цаг'],
       ['Morning Prayer', 'Үүрийн залбирал'],
       ['Evening Prayer', 'Оройн залбирал'],
       ['Sunday Service', 'Ням гаригийн үйлчлэл'],

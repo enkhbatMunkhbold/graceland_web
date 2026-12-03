@@ -690,7 +690,7 @@ export const translations = {
     serviceTimes: 'Үйлчлэлийн цаг',
     sundayMorning: 'Ням гаригийн цуглаан',
     sundayService: 'Ням гаригийн үйлчлэл',
-    dailyQuietTime: 'Өдөр бүрийн чимээгүй цаг',
+    dailyQuietTime: 'Чимээгүй цаг',
     morningPrayer: 'Үүрийн залбирал',
     eveningPrayer: 'Оройн залбирал',
     holidayNewYearsDay: 'Шинэ жилийн баяр',
