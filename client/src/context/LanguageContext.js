@@ -697,7 +697,7 @@ export const translations = {
     holidayColumbusDay: 'Кolumbus Day',
     holidayVeteransDay: 'Цэргийн баатрын өдөр',
     holidayThanksgiving: 'Алгасах өдөр',
-    holidayChristmas: 'Зул сар',
+    holidayChristmas: 'Есүс Мэндэлсэн Өдөр',
     sundayEvening: 'Лхагва гаригийн залуучуудын цуглаан',
     wednesdayPrayer: 'Баасан гаригийн оройн залбирал',
     getInTouch: 'Бидэнтэй холбогдох',
