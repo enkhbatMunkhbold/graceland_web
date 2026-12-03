@@ -2,7 +2,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { LanguageProvider, translations } from '../context/LanguageContext';
 import UserContext from '../context/UserContext';
 import { api } from '../services/api';
-import Events, { getLocalizedActivityTitle } from './Events';
+import Events from './Events';
+import { getLocalizedActivityTitle } from '../utils/localizeActivityTitle';
 
 describe('Events Google Calendar integration', () => {
   afterEach(() => {

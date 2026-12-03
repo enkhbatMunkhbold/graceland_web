@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, CloudSun, Clock3, Gift, HeartHandshake, MapPi
 import { useLanguage } from '../context/LanguageContext';
 import UserContext from '../context/UserContext';
 import { api } from '../services/api';
+import { getLocalizedActivityTitle } from '../utils/localizeActivityTitle';
 import childrenImage from '../assets/Children.jpg';
 import youthImage from '../assets/Interhigh.jpg';
 import youngAdultsImage from '../assets/Young Adults.jpg';
@@ -322,7 +323,7 @@ function Home() {
                     <strong>{date.getDate()}</strong>
                   </div>
                   <div>
-                    <h3>{event.title}</h3>
+                    <h3>{getLocalizedActivityTitle(event.title, t)}</h3>
                     <p>{date.toLocaleTimeString(language === 'mn' ? 'mn-MN' : 'en-US', { hour: 'numeric', minute: '2-digit' })}</p>
                     {event.location && <p>{event.location}</p>}
                   </div>

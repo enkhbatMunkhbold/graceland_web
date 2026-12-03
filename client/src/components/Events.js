@@ -24,28 +24,12 @@ import {
   HOLIDAY_TRANSLATION_KEYS,
 } from '../utils/usFederalHolidays';
 import { formatFullDate, formatMonthYear } from '../utils/formatLocalizedDate';
+import { getLocalizedActivityTitle } from '../utils/localizeActivityTitle';
 import '../styling/events.css';
 
 const WEEKDAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const WEEKDAYS_MN = ['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя'];
 const CALENDAR_REFRESH_INTERVAL = 60 * 60 * 1000;
-
-const ACTIVITY_TRANSLATION_KEYS = {
-  'daily quiet time': 'dailyQuietTime',
-  'өдөр бүрийн чимээгүй цаг': 'dailyQuietTime',
-  'чимээгүй цаг': 'dailyQuietTime',
-  'morning prayer': 'morningPrayer',
-  'үүрийн залбирал': 'morningPrayer',
-  'evening prayer': 'eveningPrayer',
-  'оройн залбирал': 'eveningPrayer',
-  'sunday service': 'sundayService',
-  'ням гаригийн үйлчлэл': 'sundayService',
-};
-
-export function getLocalizedActivityTitle(title, t) {
-  const translationKey = ACTIVITY_TRANSLATION_KEYS[String(title || '').trim().toLowerCase()];
-  return translationKey ? t(translationKey) : title;
-}
 
 const HOLIDAY_ICONS = {
   newYearsDay: Sparkles,
