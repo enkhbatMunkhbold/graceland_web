@@ -107,17 +107,24 @@ function Home() {
   useEffect(() => {
     let active = true;
     const now = new Date();
-    const calendarRequests = [0, 1, 2].map(monthOffset => {
-      const month = new Date(now.getFullYear(), now.getMonth() + monthOffset, 1);
-      return api.getGoogleCalendarEvents(month.getFullYear(), month.getMonth() + 1);
-    });
+    const months = [0, 1, 2].map(monthOffset =>
+      new Date(now.getFullYear(), now.getMonth() + monthOffset, 1)
+    );
+    const localEventRequests = months.map(month =>
+      api.getEvents(month.getFullYear(), month.getMonth() + 1)
+    );
+    const calendarRequests = months.map(month =>
+      api.getGoogleCalendarEvents(month.getFullYear(), month.getMonth() + 1)
+    );
 
-    api.getEvents()
-      .then(localEvents => {
+    Promise.allSettled(localEventRequests)
+      .then(localEventResults => {
         if (!active) return;
+        const localEvents = localEventResults.flatMap(result =>
+          result.status === 'fulfilled' ? result.value : []
+        );
         setEvents(currentEvents => mergeUniqueEvents(currentEvents, localEvents));
       })
-      .catch(error => console.error('Unable to load local events:', error))
       .finally(() => active && setEventsLoading(false));
 
     Promise.allSettled(calendarRequests)
