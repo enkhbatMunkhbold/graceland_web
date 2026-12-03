@@ -33,6 +33,16 @@ function getSermonWatchUrl(sermon) {
   return sermon.video_url || sermon.audio_url || null;
 }
 
+function mergeUniqueEvents(...eventGroups) {
+  return eventGroups.flat().filter(
+    (event, index, allEvents) =>
+      allEvents.findIndex(candidate =>
+        candidate.id === event.id &&
+        candidate.start_datetime === event.start_datetime
+      ) === index
+  );
+}
+
 function getWeatherCondition(code, t) {
   if (code === 0) return t('weatherSunny');
   if (code === 1) return t('weatherMostlySunny');
@@ -52,7 +62,8 @@ function Home() {
   const [sermons, setSermons] = useState([]);
   const [events, setEvents] = useState([]);
   const [weather, setWeather] = useState(null);
-  const [contentLoading, setContentLoading] = useState(true);
+  const [sermonsLoading, setSermonsLoading] = useState(true);
+  const [eventsLoading, setEventsLoading] = useState(true);
   const [isHeroImageLoaded, setIsHeroImageLoaded] = useState(false);
   const [isHeroVideoReady, setIsHeroVideoReady] = useState(false);
   const [isHeroVideoPlaying, setIsHeroVideoPlaying] = useState(false);
@@ -86,32 +97,37 @@ function Home() {
 
   useEffect(() => {
     let active = true;
+    api.getSermons()
+      .then(loadedSermons => active && setSermons(loadedSermons))
+      .catch(error => console.error('Unable to load sermons:', error))
+      .finally(() => active && setSermonsLoading(false));
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
     const now = new Date();
     const calendarRequests = [0, 1, 2].map(monthOffset => {
       const month = new Date(now.getFullYear(), now.getMonth() + monthOffset, 1);
       return api.getGoogleCalendarEvents(month.getFullYear(), month.getMonth() + 1);
     });
 
-    Promise.allSettled([api.getSermons(), api.getEvents(), ...calendarRequests])
-      .then(([sermonResult, localEventResult, ...calendarResults]) => {
+    api.getEvents()
+      .then(localEvents => {
         if (!active) return;
-        if (sermonResult.status === 'fulfilled') setSermons(sermonResult.value);
-        const localEvents = localEventResult.status === 'fulfilled'
-          ? localEventResult.value
-          : [];
+        setEvents(currentEvents => mergeUniqueEvents(currentEvents, localEvents));
+      })
+      .catch(error => console.error('Unable to load local events:', error))
+      .finally(() => active && setEventsLoading(false));
+
+    Promise.allSettled(calendarRequests)
+      .then(calendarResults => {
+        if (!active) return;
         const calendarEvents = calendarResults.flatMap(result =>
           result.status === 'fulfilled' ? result.value : []
         );
-        const uniqueEvents = [...localEvents, ...calendarEvents].filter(
-          (event, index, allEvents) =>
-            allEvents.findIndex(candidate =>
-              candidate.id === event.id &&
-              candidate.start_datetime === event.start_datetime
-            ) === index
-        );
-        setEvents(uniqueEvents);
-      })
-      .finally(() => active && setContentLoading(false));
+        setEvents(currentEvents => mergeUniqueEvents(currentEvents, calendarEvents));
+      });
     return () => { active = false; };
   }, []);
 
@@ -279,7 +295,7 @@ function Home() {
               <span className="home-feature-play" aria-hidden="true"><Play /></span>
             </div>
             <div className="home-feature-content">
-              {contentLoading ? <p>{t('homeContentLoading')}</p> : latestSermon ? (
+              {sermonsLoading ? <p>{t('homeContentLoading')}</p> : latestSermon ? (
                 <>
                   <p className="home-meta">{formatDate(latestSermon.date, language)}</p>
                   <h3>{latestSermon.title}</h3>
@@ -314,7 +330,7 @@ function Home() {
               <h2>{t('upcomingEvents')}</h2>
             </div>
           <div className="home-event-grid">
-            {contentLoading ? <p>{t('homeContentLoading')}</p> : upcomingEvents.length ? upcomingEvents.map(event => {
+            {eventsLoading ? <p>{t('homeContentLoading')}</p> : upcomingEvents.length ? upcomingEvents.map(event => {
               const date = new Date(event.start_datetime);
               return (
                 <article className="home-event-card" key={event.id}>
