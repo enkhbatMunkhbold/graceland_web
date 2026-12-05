@@ -28,6 +28,12 @@
 .men-ministry-article-section { display: flow-root; margin: 0 0 .5rem; }
 .men-ministry-article-section p { margin: 0; text-align: left; }
 .men-ministry-article-image { float: left; width: var(--men-ministry-image-width) !important; margin: 0 .75rem 0 0 !important; }
+.women-ministry-document-header { max-width: 624px; margin: 0 auto 1.35rem !important; justify-content: flex-start !important; }
+.ministry-detail-section .section-header .women-ministry-document-title { margin: 0; font-family: Aptos, Calibri, Arial, sans-serif; font-size: 16px; font-weight: 700; line-height: 1.1583; letter-spacing: normal; text-align: left; text-transform: none; }
+.women-ministry-article { max-width: 624px; margin: 0 auto; font-family: Aptos, Calibri, Arial, sans-serif; font-size: 16px; line-height: 1.1583; text-align: left; }
+.women-ministry-article-section { display: flow-root; margin: 0; }
+.women-ministry-article .women-ministry-article-section p, .women-ministry-article p.women-ministry-leadership { margin: 0 0 .6667rem; padding: 0; text-align: left; }
+.women-ministry-article-image { float: left; width: 228px !important; max-width: 36.54% !important; height: auto; margin: 0 .75rem 0 0 !important; }
 .ministry-imported-content h1, .ministry-imported-content h2, .ministry-imported-content h3, .ministry-imported-content h4 { margin: 1.75rem 0 .75rem; color: var(--ministry-ink); line-height: 1.2; }
 .ministry-imported-content p, .ministry-imported-content ul, .ministry-imported-content ol, .ministry-imported-content blockquote, .ministry-imported-content table { margin: 0 0 1rem; }
 .ministry-imported-content img { display: block; width: auto; max-width: 100%; height: auto; margin: 1.5rem auto; }
@@ -59,6 +65,13 @@
     margin: 1rem auto;
   }
   .men-ministry-article-image {
+    float: none;
+    width: 100% !important;
+    max-width: 360px !important;
+    margin: 0 auto 1rem !important;
+  }
+  .women-ministry-document-header { margin-bottom: 1rem !important; }
+  .women-ministry-article-image {
     float: none;
     width: 100% !important;
     max-width: 360px !important;
