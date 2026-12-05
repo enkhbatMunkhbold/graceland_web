@@ -30,10 +30,10 @@
 .men-ministry-article-image { float: left; width: var(--men-ministry-image-width) !important; margin: 0 .75rem 0 0 !important; }
 .women-ministry-document-header { max-width: 868px; margin: 0 auto 1.35rem !important; justify-content: flex-start !important; }
 .ministry-detail-section .section-header .women-ministry-document-title { margin: 0; font-family: Aptos, Calibri, Arial, sans-serif; font-size: 16px; font-weight: 700; line-height: 1.1583; letter-spacing: normal; text-align: left; text-transform: none; }
-.women-ministry-article { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 2rem; align-items: start; max-width: 868px; margin: 0 auto; font-family: Aptos, Calibri, Arial, sans-serif; font-size: 18px; line-height: 1.1583; text-align: left; }
-.women-ministry-images { display: flex; flex-direction: column; gap: 1rem; }
+.women-ministry-article { display: grid; grid-template-columns: minmax(180px, 225px) minmax(0, 1fr); gap: 2rem; align-items: start; max-width: 868px; margin: 0 auto; font-family: Aptos, Calibri, Arial, sans-serif; font-size: 18px; line-height: 1.45; text-align: left; }
+.women-ministry-images { display: flex; flex-direction: column; gap: 1.5rem; }
 .women-ministry-copy { min-width: 0; }
-.women-ministry-article .women-ministry-copy p { margin: 0 0 .6667rem; padding: 0; text-align: left; }
+.women-ministry-article .women-ministry-copy p { margin: 0 0 1rem; padding: 0; text-align: left; }
 .women-ministry-article .women-ministry-copy p:last-child { margin-bottom: 0; }
 .women-ministry-article-image { display: block; width: 100% !important; max-width: none !important; height: auto; margin: 0 !important; }
 .ministry-imported-content h1, .ministry-imported-content h2, .ministry-imported-content h3, .ministry-imported-content h4 { margin: 1.75rem 0 .75rem; color: var(--ministry-ink); line-height: 1.2; }
@@ -74,7 +74,7 @@
   }
   .women-ministry-document-header { margin-bottom: 1rem !important; }
   .women-ministry-article { grid-template-columns: minmax(110px, 38%) minmax(0, 1fr); gap: .75rem; }
-  .women-ministry-images { gap: .75rem; }
+  .women-ministry-images { gap: 1rem; }
 }
 
 .ministry-detail-container {
