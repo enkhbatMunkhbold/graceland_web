@@ -12,7 +12,10 @@ load_dotenv(os.path.join(os.path.dirname(__file__), '.env'))
 
 app = Flask(__name__)
 
-is_production = os.environ.get('FLASK_ENV', '').lower() == 'production'
+is_production = (
+    os.environ.get('FLASK_ENV', '').lower() == 'production'
+    or os.environ.get('RENDER', '').lower() == 'true'
+)
 
 # Facebook Page integration (optional): set in env for sermon sync
 FACEBOOK_PAGE_ID = os.environ.get('FACEBOOK_PAGE_ID', 'AzFmAomvrf9Pj1QbBf2CDIg').strip()
@@ -40,9 +43,11 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024
 app.config['UPLOAD_FOLDER'] = os.path.join(os.path.dirname(__file__), 'uploads')
 app.config['SESSION_COOKIE_SECURE'] = is_production
-app.config['SESSION_COOKIE_SAMESITE'] = 'None' if is_production else 'Lax'
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['PERMANENT_SESSION_LIFETIME'] = 60 * 60 * 24 * 7
+app.config['AUTH_ATTEMPT_LIMIT'] = int(os.environ.get('AUTH_ATTEMPT_LIMIT', '10'))
+app.config['AUTH_ATTEMPT_WINDOW_SECONDS'] = int(os.environ.get('AUTH_ATTEMPT_WINDOW_SECONDS', '900'))
 app.config['PUBLIC_SUBMISSION_LIMIT'] = int(os.environ.get('PUBLIC_SUBMISSION_LIMIT', '5'))
 app.config['PUBLIC_SUBMISSION_WINDOW_SECONDS'] = int(os.environ.get('PUBLIC_SUBMISSION_WINDOW_SECONDS', '3600'))
 app.json.compact = False

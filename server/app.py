@@ -9,6 +9,7 @@ from config import (
     GOOGLE_CALENDAR_API_KEY,
     GOOGLE_CALENDAR_ID,
     TURNSTILE_SECRET_KEY,
+    is_production,
 )
 from flask import session, request, send_file, send_from_directory
 from flask_restful import Resource
@@ -51,6 +52,33 @@ migrate = Migrate(app, db)
 @app.route('/')
 def index():
     return '<h1>Church Management System</h1>'
+
+
+@app.after_request
+def add_security_headers(response):
+    """Apply baseline protections to every API and uploaded-file response."""
+    response.headers.setdefault('X-Content-Type-Options', 'nosniff')
+    response.headers.setdefault('X-Frame-Options', 'DENY')
+    response.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
+    response.headers.setdefault(
+        'Permissions-Policy',
+        'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+    )
+    response.headers.setdefault(
+        'Content-Security-Policy',
+        "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+    )
+    if is_production:
+        response.headers.setdefault(
+            'Strict-Transport-Security',
+            'max-age=31536000; includeSubDomains; preload',
+        )
+    if request.path in {
+        '/login', '/logout', '/check_session',
+        '/password-reset/request', '/password-reset/confirm',
+    }:
+        response.headers['Cache-Control'] = 'no-store'
+    return response
 
 
 def _get_current_user():
@@ -138,6 +166,28 @@ def _verify_public_submission(data, kind):
         return {'error': 'Too many submissions. Please try again later'}, 429
     db.session.add(models.PublicSubmissionAttempt(kind=kind, ip_hash=ip_hash))
     return None
+
+
+def _auth_rate_limit_exceeded(kind):
+    """Record an auth attempt and return whether this IP exceeded the window."""
+    cutoff = datetime.utcnow() - timedelta(
+        seconds=app.config['AUTH_ATTEMPT_WINDOW_SECONDS']
+    )
+    ip_hash = _visitor_ip_hash()
+    query = models.PublicSubmissionAttempt.query.filter(
+        models.PublicSubmissionAttempt.kind == kind,
+        models.PublicSubmissionAttempt.ip_hash == ip_hash,
+    )
+    query.filter(models.PublicSubmissionAttempt.created_at < cutoff).delete()
+    recent_count = query.filter(
+        models.PublicSubmissionAttempt.created_at >= cutoff,
+    ).count()
+    if recent_count >= app.config['AUTH_ATTEMPT_LIMIT']:
+        db.session.commit()
+        return True
+    db.session.add(models.PublicSubmissionAttempt(kind=kind, ip_hash=ip_hash))
+    db.session.commit()
+    return False
 
 
 def _home_announcement_value():
@@ -231,6 +281,9 @@ api.add_resource(CheckSession, '/check_session')
 class Login(Resource):
     def post(self):
         try:
+          if _auth_rate_limit_exceeded('auth_login'):
+              return {'error': 'Too many login attempts. Please try again later.'}, 429
+
           data = request.get_json()
           if not data or not all(c in data for c in ['username', 'password']):
               return {'error': 'MIssing required fields'}, 400
@@ -249,8 +302,9 @@ class Login(Resource):
               return schemas.user_schema.dump(user), 200
           return {'message': 'Invalid credentials'}, 401    
 
-        except Exception as e:
-            return {'error': str(e)}, 500
+        except Exception:
+            app.logger.exception('Login failed unexpectedly')
+            return {'error': 'Login is temporarily unavailable'}, 500
         
 api.add_resource(Login, '/login')
 
@@ -271,6 +325,8 @@ def _reset_code_hash(user_id, code):
 
 class PasswordResetRequest(Resource):
     def post(self):
+        if _auth_rate_limit_exceeded('auth_reset_request'):
+            return {'error': 'Too many recovery attempts. Please try again later.'}, 429
         data = request.get_json(silent=True) or {}
         username = str(data.get('username', '') or '').strip()
         generic = {'message': 'If the protected account exists, a recovery code has been sent.'}
@@ -308,6 +364,8 @@ class PasswordResetRequest(Resource):
 
 class PasswordResetConfirm(Resource):
     def post(self):
+        if _auth_rate_limit_exceeded('auth_reset_confirm'):
+            return {'error': 'Too many recovery attempts. Please try again later.'}, 429
         data = request.get_json(silent=True) or {}
         username = str(data.get('username', '') or '').strip()
         code = str(data.get('code', '') or '').strip()
@@ -397,9 +455,10 @@ class SignUp(Resource):
             db.session.rollback()
             return {'error': str(ve)}, 400
         
-        except Exception as e:
+        except Exception:
             db.session.rollback()
-            return {'error': f"An error occured during registration: {str(e)}"}, 500          
+            app.logger.exception('Registration failed unexpectedly')
+            return {'error': 'Registration is temporarily unavailable'}, 500
         
 api.add_resource(SignUp, '/sign_up')
 
