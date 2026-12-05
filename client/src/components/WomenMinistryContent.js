@@ -5,28 +5,31 @@ const paragraphs = [
   'Эмэгтэйчүүдийн Үйлчлэлийг 2008–2017 онуудад Ариунаа, 2017–2024 онуудад Дэжээ ахалж байсан бөгөөд 2024 оноос хойш Гоёцэцэг ахалж байна.',
 ];
 
-const sections = [
-  { image: '/images/ministries/women/womens-fellowship.jpeg', paragraph: 0 },
-  { image: '/images/ministries/women/monthly-gathering.jpeg', paragraph: 1 },
-  { image: '/images/ministries/women/fundraising-service.jpeg', paragraph: 2 },
+const images = [
+  '/images/ministries/women/womens-fellowship.jpeg',
+  '/images/ministries/women/monthly-gathering.jpeg',
+  '/images/ministries/women/community-cooking.jpeg',
+  '/images/ministries/women/fundraising-service.jpeg',
 ];
 
 function WomenMinistryContent() {
   return (
     <article className="ministry-imported-content women-ministry-article" lang="mn">
-      {sections.map(section => (
-        <section className="women-ministry-article-section" key={section.image}>
+      <div className="women-ministry-images" aria-label="Эмэгтэйчүүдийн үйлчлэлийн зургууд">
+        {images.map(image => (
           <img
             className="women-ministry-article-image"
-            src={section.image}
+            src={image}
             alt="Эмэгтэйчүүдийн үйлчлэлийн зураг"
             loading="lazy"
             decoding="async"
+            key={image}
           />
-          <p>{paragraphs[section.paragraph]}</p>
-        </section>
-      ))}
-      <p className="women-ministry-leadership">{paragraphs[3]}</p>
+        ))}
+      </div>
+      <div className="women-ministry-copy">
+        {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      </div>
     </article>
   );
 }
