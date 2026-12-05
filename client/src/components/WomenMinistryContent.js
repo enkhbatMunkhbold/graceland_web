@@ -14,11 +14,11 @@ const englishParagraphs = [
   'Ariunaa led the Women’s Ministry from 2008 to 2017, followed by Dejee from 2017 to 2024. Goyotsetseg has led the ministry since 2024.',
 ];
 
-const images = [
-  '/images/ministries/women/womens-fellowship.jpeg',
-  '/images/ministries/women/monthly-gathering.jpeg',
-  '/images/ministries/women/community-cooking.jpeg',
-  '/images/ministries/women/fundraising-service.jpeg',
+const sections = [
+  { images: ['/images/ministries/women/womens-fellowship.jpeg'], paragraph: 0 },
+  { images: ['/images/ministries/women/monthly-gathering.jpeg'], paragraph: 1 },
+  { images: ['/images/ministries/women/community-cooking.jpeg'], paragraph: 2 },
+  { images: ['/images/ministries/women/fundraising-service.jpeg'], paragraph: 3 },
 ];
 
 function WomenMinistryContent() {
@@ -27,21 +27,21 @@ function WomenMinistryContent() {
 
   return (
     <article className="ministry-imported-content women-ministry-article" lang={language}>
-      <div className="women-ministry-images" aria-label="Эмэгтэйчүүдийн үйлчлэлийн зургууд">
-        {images.map(image => (
-          <img
-            className="women-ministry-article-image"
-            src={image}
-            alt="Эмэгтэйчүүдийн үйлчлэлийн зураг"
-            loading="lazy"
-            decoding="async"
-            key={image}
-          />
-        ))}
-      </div>
-      <div className="women-ministry-copy">
-        {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-      </div>
+      {sections.map(section => (
+        <section className="women-ministry-article-section" key={section.images[0]}>
+          {section.images.map(image => (
+            <img
+              className="women-ministry-article-image"
+              src={image}
+              alt={language === 'en' ? 'Women’s Ministry' : 'Эмэгтэйчүүдийн үйлчлэлийн зураг'}
+              loading="lazy"
+              decoding="async"
+              key={image}
+            />
+          ))}
+          <p>{paragraphs[section.paragraph]}</p>
+        </section>
+      ))}
     </article>
   );
 }
