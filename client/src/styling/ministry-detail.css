@@ -30,7 +30,7 @@
 .men-ministry-article-image { float: left; width: var(--men-ministry-image-width) !important; margin: 0 .75rem 0 0 !important; }
 .women-ministry-document-header { max-width: 624px; margin: 0 auto 1.35rem !important; justify-content: flex-start !important; }
 .ministry-detail-section .section-header .women-ministry-document-title { margin: 0; font-family: Aptos, Calibri, Arial, sans-serif; font-size: 16px; font-weight: 700; line-height: 1.1583; letter-spacing: normal; text-align: left; text-transform: none; }
-.women-ministry-article { max-width: 624px; margin: 0 auto; font-family: Aptos, Calibri, Arial, sans-serif; font-size: 16px; line-height: 1.1583; text-align: left; }
+.women-ministry-article { max-width: 624px; margin: 0 auto; font-family: Aptos, Calibri, Arial, sans-serif; font-size: 18px; line-height: 1.1583; text-align: left; }
 .women-ministry-article-section { display: flow-root; margin: 0; }
 .women-ministry-article .women-ministry-article-section p, .women-ministry-article p.women-ministry-leadership { margin: 0 0 .6667rem; padding: 0; text-align: left; }
 .women-ministry-article-image { float: left; width: 228px !important; max-width: 36.54% !important; height: auto; margin: 0 .75rem 0 0 !important; }
