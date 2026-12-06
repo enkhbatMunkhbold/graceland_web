@@ -2345,7 +2345,7 @@ class MemberAnnouncements(Resource):
             content=content,
             author_id=None,
             publish_date=datetime.utcnow(),
-            status='pending',
+            status='approved',
         )
         try:
             db.session.add(announcement)
@@ -2359,7 +2359,7 @@ class MemberAnnouncements(Resource):
                 'author_name': name,
                 'owner_token': _announcement_owner_token(announcement.id),
                 'status': announcement.status,
-                'message': 'Announcement submitted for staff review',
+                'message': 'Announcement published successfully',
             }, 201
         except Exception as error:
             db.session.rollback()

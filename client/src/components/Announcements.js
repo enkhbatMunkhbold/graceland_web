@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Megaphone, Users, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import UserContext from '../context/UserContext';
 import { api } from '../services/api';
 import TurnstileWidget from './TurnstileWidget';
 import '../styling/announcements.css';
@@ -37,11 +38,13 @@ function TextWithLinks({ children }) {
 
 function Announcements() {
   const { t, language } = useLanguage();
+  const { user } = useContext(UserContext);
   const [churchAnnouncement, setChurchAnnouncement] = useState(null);
   const [churchPosterIndex, setChurchPosterIndex] = useState(0);
   const [publicAnnouncements, setPublicAnnouncements] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [editingId, setEditingId] = useState(null);
   const [editContent, setEditContent] = useState('');
   const [savingId, setSavingId] = useState(null);
@@ -67,7 +70,7 @@ function Announcements() {
           const tokens = getAnnouncementOwnerTokens();
           setPublicAnnouncements(publicResult.value.map(item => ({
             ...item,
-            canManage: Boolean(tokens[item.id]),
+            canManage: Boolean(user?.is_admin || tokens[item.id]),
           })));
         }
         if (churchResult.status === 'rejected' && publicResult.status === 'rejected') {
@@ -87,7 +90,7 @@ function Announcements() {
       window.removeEventListener('online', loadAnnouncements);
       document.removeEventListener('visibilitychange', refreshWhenVisible);
     };
-  }, [t]);
+  }, [t, user?.is_admin]);
 
   const churchPosters = churchAnnouncement?.items || (
     churchAnnouncement?.mediaUrl ? [churchAnnouncement] : []
@@ -171,6 +174,7 @@ function Announcements() {
     if (!content) return;
     setFormSubmitting(true);
     setFormError('');
+    setNotice('');
     try {
       const announcement = await api.createMemberAnnouncement({
         name: formData.name.trim(),
@@ -179,10 +183,15 @@ function Announcements() {
         turnstile_token: turnstileToken,
       });
       saveAnnouncementOwnerToken(announcement.id, announcement.owner_token);
+      setPublicAnnouncements(current => [{
+        ...announcement,
+        canManage: true,
+      }, ...current.filter(item => item.id !== announcement.id)]);
       setFormData({ name: '', content: '', website: '' });
       setTurnstileToken('');
       setIsFormOpen(false);
-      setError(language === 'mn' ? 'Ð¢Ð°Ð½Ñ‹ Ð·Ð°Ñ€Ñ‹Ð³ Ñ…ÑÐ½Ð°Ð»Ñ‚Ð°Ð´ Ð¸Ð»Ð³ÑÑÐ»ÑÑ.' : 'Your announcement was submitted for staff review.');
+      setError('');
+      setNotice(language === 'mn' ? 'Таны зар амжилттай нийтлэгдлээ.' : 'Your announcement was published successfully.');
     } catch (submitError) {
       setFormError(t('announcementSubmitError'));
     } finally {
@@ -252,10 +261,11 @@ function Announcements() {
                 <p className="announcements-kicker">{t('communityBoard')}</p>
                 <h2 id="public-announcements-title">{t('publicAnnouncements')}</h2>
               </div>
-              <button className="announcements-submit-link" type="button" onClick={() => { setFormError(''); setIsFormOpen(true); }}>
+              <button className="announcements-submit-link" type="button" onClick={() => { setFormError(''); setNotice(''); setIsFormOpen(true); }}>
                 {t('insertAnnouncement')} <ArrowRight aria-hidden="true" />
               </button>
             </div>
+            {notice && <p className="announcements-state announcements-state--success" role="status">{notice}</p>}
             {loading ? <p className="announcements-state">{t('announcementsLoading')}</p> : error ? (
               <p className="announcements-state announcements-state--error">{error}</p>
             ) : publicAnnouncements.length ? (

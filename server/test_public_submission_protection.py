@@ -45,25 +45,24 @@ class PublicSubmissionProtectionTest(unittest.TestCase):
             session['session_version'] = staff.session_version
         return staff
 
-    def test_announcement_requires_staff_approval(self):
+    def login_admin(self):
+        admin = User(username='admin', email='admin@example.test', is_admin=True)
+        admin.set_password('secure-test-password')
+        db.session.add(admin)
+        db.session.commit()
+        with self.client.session_transaction() as session:
+            session['user_id'] = admin.id
+            session['session_version'] = admin.session_version
+        return admin
+
+    def test_announcement_is_published_immediately(self):
         created = self.client.post('/announcements', json={
             'name': 'Visitor',
             'content': 'Community announcement',
             'website': '',
         })
         self.assertEqual(created.status_code, 201)
-        self.assertEqual(created.get_json()['status'], 'pending')
-        self.assertEqual(self.client.get('/announcements').get_json(), [])
-
-        self.login_staff()
-        listing = self.client.get('/admin/announcements')
-        self.assertEqual(listing.status_code, 200)
-        announcement_id = listing.get_json()[0]['id']
-        approved = self.client.patch(
-            f'/admin/announcements/{announcement_id}',
-            json={'status': 'approved'},
-        )
-        self.assertEqual(approved.status_code, 200)
+        self.assertEqual(created.get_json()['status'], 'approved')
         self.assertEqual(len(self.client.get('/announcements').get_json()), 1)
 
     def test_rate_limit_is_enforced_per_form_and_ip(self):
@@ -80,6 +79,28 @@ class PublicSubmissionProtectionTest(unittest.TestCase):
         })
         self.assertEqual(response.status_code, 400)
         self.assertEqual(Announcement.query.count(), 0)
+
+    def test_admin_can_edit_and_delete_any_public_announcement(self):
+        announcement = Announcement(
+            title='Visitor',
+            content='Original content',
+            status='approved',
+        )
+        db.session.add(announcement)
+        db.session.commit()
+        announcement_id = announcement.id
+
+        self.login_admin()
+        updated = self.client.patch(
+            f'/announcements/{announcement_id}',
+            json={'content': 'Updated by admin'},
+        )
+        self.assertEqual(updated.status_code, 200)
+        self.assertEqual(updated.get_json()['content'], 'Updated by admin')
+
+        deleted = self.client.delete(f'/announcements/{announcement_id}')
+        self.assertEqual(deleted.status_code, 200)
+        self.assertIsNone(db.session.get(Announcement, announcement_id))
 
 
 if __name__ == '__main__':

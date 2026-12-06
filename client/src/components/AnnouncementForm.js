@@ -44,7 +44,7 @@ function AnnouncementForm() {
       setContent('');
       setWebsite('');
       setTurnstileToken('');
-      setSuccess(mn ? 'Ð¢Ð°Ð½Ñ‹ Ð·Ð°Ñ€Ñ‹Ð³ Ñ…ÑÐ½Ð°Ð»Ñ‚Ð°Ð´ Ð¸Ð»Ð³ÑÑÐ»ÑÑ.' : 'Your announcement was submitted for staff review.');
+      setSuccess(mn ? 'Таны зар амжилттай нийтлэгдлээ.' : 'Your announcement was published successfully.');
     } catch (submitError) {
       setError(submitError.message || (mn ? 'Зарыг нийтэлж чадсангүй.' : 'Unable to post the announcement.'));
     } finally {
