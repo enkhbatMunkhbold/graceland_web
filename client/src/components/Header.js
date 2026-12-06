@@ -14,6 +14,7 @@ const CONTACT_EMAIL = 'info@gracelandbible.church';
 function Header() {
   const { user, setUser } = useContext(UserContext)
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [dismissedDropdown, setDismissedDropdown] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const { language, toggleLanguage, t } = useLanguage();
   const navigate = useNavigate()
@@ -97,8 +98,19 @@ function Header() {
           <nav className="nav-desktop">
             {navItems.map(item => (
               item.subItems ? (
-                <div key={item.href} className="nav-item-with-dropdown">
-                  <button className={`nav-link nav-link-trigger${item.subItems.some(sub => location.pathname === sub.href || location.pathname.startsWith(`${sub.href}/`)) ? ' nav-link--active' : ''}`}>{item.label}</button>
+                <div
+                  key={item.href}
+                  className={`nav-item-with-dropdown${dismissedDropdown === item.href ? ' nav-item-with-dropdown--dismissed' : ''}`}
+                  onMouseLeave={() => {
+                    setDismissedDropdown((current) => current === item.href ? null : current);
+                  }}
+                >
+                  <button
+                    className={`nav-link nav-link-trigger${item.subItems.some(sub => location.pathname === sub.href || location.pathname.startsWith(`${sub.href}/`)) ? ' nav-link--active' : ''}`}
+                    onFocus={() => setDismissedDropdown(null)}
+                  >
+                    {item.label}
+                  </button>
                   <div className="nav-dropdown">
                     {item.subItems.map(sub => (
                       <a
@@ -107,6 +119,8 @@ function Header() {
                         className={`nav-dropdown-link${location.pathname === sub.href ? ' nav-dropdown-link--active' : ''}`}
                         onClick={(e) => {
                           e.preventDefault();
+                          setDismissedDropdown(item.href);
+                          e.currentTarget.blur();
                           handleNavClick(sub.href, sub.isRoute);
                         }}
                       >
