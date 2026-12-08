@@ -60,11 +60,12 @@
 }
 
 .leadership-intro {
-  max-width: 422.5px;
+  max-width: none;
   margin: 0.8775rem 0 0;
   color: rgba(255, 255, 255, 0.76);
   font-size: clamp(0.65rem, 1.3vw, 0.7475rem);
   line-height: 1.7;
+  white-space: nowrap;
 }
 
 .leadership-content {
@@ -122,6 +123,10 @@
   box-shadow: 0 12px 29px rgba(20, 37, 26, 0.14), 0 0 0 1px rgba(38, 59, 44, 0.08);
 }
 
+.leadership-photo-frame--edited {
+  background: #f2f2f1;
+}
+
 .leadership-photo {
   width: 100%;
   height: 100%;
@@ -131,30 +136,40 @@
   transform: scale(1.01);
 }
 
-.leadership-photo--munkh-erdene,
-.leadership-photo--dejidsuren {
-  object-fit: contain;
-  transform: none;
-}
-
-.leadership-photo--munkh-erdene {
-  background: #fff;
-}
-
-.leadership-photo--dejidsuren {
-  background: #e2e3e5;
-}
-
 .leadership-photo--munkhchuluun {
-  transform: scale(1.08);
+  transform: scale(1.08) translateY(3%);
+}
+
+.leadership-photo--zunbileg {
+  transform: scale(1.01) translateY(-6%);
+}
+
+.leadership-photo--tsend-auysh {
+  transform: scale(1.1);
+}
+
+.leadership-photo--goyotsetseg {
+  transform: scale(1.15) translateY(2%);
+}
+
+.leadership-photo--boldbayar {
+  transform: scale(1.01) translateY(-8%);
 }
 
 .leadership-photo--bolor {
-  transform: scale(1.18) translateY(3%);
+  transform: scale(1.12) translateY(3%);
 }
 
-.leadership-photo--enkhbat {
-  filter: brightness(1.22) contrast(0.94);
+.leadership-photo--bayarbayasgalan {
+  transform: scale(1.06);
+}
+
+.leadership-photo--edward {
+  transform: scale(1.34) scaleY(1.03) translateY(2%);
+}
+
+.leadership-photo--edited {
+  mix-blend-mode: multiply;
 }
 
 .leadership-card h3 {
@@ -225,6 +240,7 @@
 
   .leadership-intro {
     font-size: 0.875rem;
+    white-space: normal;
   }
 
   .leadership-photo-frame {

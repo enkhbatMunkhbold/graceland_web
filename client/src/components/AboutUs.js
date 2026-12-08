@@ -1,17 +1,17 @@
 import { useLanguage } from '../context/LanguageContext';
-import tamirImage from '../assets/leadership/tamir-lkhamsuren.webp';
-import munkhErdeneImage from '../assets/leadership/munkh-erdene-baldandorj.webp';
-import dejidsurenImage from '../assets/leadership/dejidsuren-gonchigbal.webp';
-import enkhbatBoardImage from '../assets/leadership/enkhbat-munkhbold.webp';
-import temuujinImage from '../assets/leadership/temuujin-ganbaatar.webp';
-import boldbayarImage from '../assets/leadership/boldbayar-purevdorj.webp';
-import goyotsetsegImage from '../assets/leadership/goyotsetseg-davgadorj.webp';
-import bolorImage from '../assets/leadership/bolor-ganbold.webp';
-import munkhchuluunImage from '../assets/leadership/munkhchuluun-chuluunkhuu.webp';
-import zunbilegImage from '../assets/leadership/zunbileg-purevdorj.webp';
-import tsendAuyshImage from '../assets/leadership/tsend-auysh-buyanbat.webp';
-import bayarbayasgalanImage from '../assets/leadership/bayarbayasgalan-dorjgochoo.webp';
-import edwardLeeImage from '../assets/leadership/edward-lee.webp';
+import tamirImage from '../assets/leadership/tamir-lkhamsuren.jpg';
+import munkhErdeneImage from '../assets/leadership/munkh-erdene-baldandorj.jpg';
+import dejidsurenImage from '../assets/leadership/dejidsuren-gonchigbal.jpg';
+import enkhbatBoardImage from '../assets/leadership/enkhbat-munkhbold.jpg';
+import temuujinImage from '../assets/leadership/temuujin-ganbaatar.jpg';
+import boldbayarImage from '../assets/leadership/boldbayar-purevdorj-suit.png';
+import goyotsetsegImage from '../assets/leadership/goyotsetseg-davgadorj.jpg';
+import bolorImage from '../assets/leadership/bolor-ganbold.jpg';
+import munkhchuluunImage from '../assets/leadership/munkhchuluun-chuluunkhuu.jpg';
+import zunbilegImage from '../assets/leadership/zunbileg-purevdorj.jpg';
+import tsendAuyshImage from '../assets/leadership/tsend-auysh-buyanbat.jpg';
+import bayarbayasgalanImage from '../assets/leadership/bayarbayasgalan-dorjgochoo.jpg';
+import edwardLeeImage from '../assets/leadership/edward-lee-suit.png';
 import '../styling/about-us.css';
 
 const boardMembers = [
@@ -24,31 +24,32 @@ const boardMembers = [
 
 const administration = [
   { name: 'Munkh-Erdene Baldandorj', nameKey: 'leadershipNameMunkhErdeneBaldandorj', role: 'Pastor', roleKey: 'leadershipPastor', image: munkhErdeneImage, photoClass: 'leadership-photo--munkh-erdene' },
-  { name: 'Zunbileg Purevdorj', nameKey: 'leadershipNameZunbilegPurevdorj', role: 'Secretary', roleKey: 'leadershipSecretary', image: zunbilegImage, splitName: true },
+  { name: 'Zunbileg Purevdorj', nameKey: 'leadershipNameZunbilegPurevdorj', role: 'Secretary', roleKey: 'leadershipSecretary', image: zunbilegImage, photoClass: 'leadership-photo--zunbileg', splitName: true },
 ];
 
 const ministryLeaders = [
   { name: 'Temuujin Ganbaatar', nameKey: 'leadershipNameTemuujinGanbaatar', role: 'Worship Team', roleKey: 'leadershipWorshipTeam', image: temuujinImage, splitName: true },
   { name: 'Enkhbat Munkhbold', nameKey: 'leadershipNameEnkhbatMunkhbold', role: "Men's Fellowship", roleKey: 'leadershipMensFellowship', image: enkhbatBoardImage, photoClass: 'leadership-photo--enkhbat', splitName: true },
-  { name: 'Tsend-Auysh Buyanbat', nameKey: 'leadershipNameTsendAuyshBuyanbat', role: 'Fellowship Ministry', roleKey: 'leadershipFellowshipMinistry', image: tsendAuyshImage, splitName: true },
-  { name: 'Goyotsetseg Davgadorj', nameKey: 'leadershipNameGoyotsetsegDavgadorj', role: "Women's Fellowship", roleKey: 'leadershipWomensFellowship', image: goyotsetsegImage, splitName: true },
+  { name: 'Tsend-Auysh Buyanbat', nameKey: 'leadershipNameTsendAuyshBuyanbat', role: 'Fellowship Ministry', roleKey: 'leadershipFellowshipMinistry', image: tsendAuyshImage, photoClass: 'leadership-photo--tsend-auysh', splitName: true },
+  { name: 'Goyotsetseg Davgadorj', nameKey: 'leadershipNameGoyotsetsegDavgadorj', role: "Women's Fellowship", roleKey: 'leadershipWomensFellowship', image: goyotsetsegImage, photoClass: 'leadership-photo--goyotsetseg', splitName: true },
   { name: 'Bolor Ganbold', nameKey: 'leadershipNameBolorGanbold', role: "Children's Ministry", roleKey: 'leadershipChildrensMinistry', image: bolorImage, photoClass: 'leadership-photo--bolor', splitName: true },
   { name: 'Munkhchuluun Chuluunkhuu', nameKey: 'leadershipNameMunkhchuluunChuluunkhuu', role: 'Choir Ministry', roleKey: 'leadershipChoirMinistry', image: munkhchuluunImage, photoClass: 'leadership-photo--munkhchuluun', splitName: true },
-  { name: 'Boldbayar Purevdorj', nameKey: 'leadershipNameBoldbayarPurevdorj', role: 'Youth Fellowship', roleKey: 'leadershipYouthFellowship', image: boldbayarImage, splitName: true },
-  { name: 'Bayarbayasgalan Dorjgochoo', nameKey: 'leadershipNameBayarbayasgalanDorjgochoo', role: 'Fellowship Ministry', roleKey: 'leadershipFellowshipMinistry', image: bayarbayasgalanImage, splitName: true },
-  { name: 'Edward Lee', nameKey: 'leadershipNameEdwardLee', role: 'Interhigh Ministry', roleKey: 'leadershipInterhighMinistry', image: edwardLeeImage, splitName: true },
+  { name: 'Boldbayar Purevdorj', nameKey: 'leadershipNameBoldbayarPurevdorj', role: 'Youth Fellowship', roleKey: 'leadershipYouthFellowship', image: boldbayarImage, photoClass: 'leadership-photo--boldbayar', splitName: true },
+  { name: 'Bayarbayasgalan Dorjgochoo', nameKey: 'leadershipNameBayarbayasgalanDorjgochoo', role: 'Fellowship Ministry', roleKey: 'leadershipFellowshipMinistry', image: bayarbayasgalanImage, photoClass: 'leadership-photo--bayarbayasgalan', splitName: true },
+  { name: 'Edward Lee', nameKey: 'leadershipNameEdwardLee', role: 'Interhigh Ministry', roleKey: 'leadershipInterhighMinistry', image: edwardLeeImage, photoClass: 'leadership-photo--edward', splitName: true },
 ];
 
 function LeadershipCard({ person }) {
   const { t } = useLanguage();
   const displayName = person.nameKey ? t(person.nameKey) : person.name;
   const displayRole = person.roleKey ? t(person.roleKey) : person.role;
+  const hasEditedPortrait = [tamirImage, munkhErdeneImage, dejidsurenImage, enkhbatBoardImage, temuujinImage, zunbilegImage, tsendAuyshImage, goyotsetsegImage, bolorImage, munkhchuluunImage, boldbayarImage, bayarbayasgalanImage].includes(person.image);
 
   return (
     <article className="leadership-card">
-      <div className="leadership-photo-frame">
+      <div className={`leadership-photo-frame ${hasEditedPortrait ? 'leadership-photo-frame--edited' : ''}`.trim()}>
         <img
-          className={`leadership-photo ${person.photoClass || ''}`.trim()}
+          className={`leadership-photo ${hasEditedPortrait ? 'leadership-photo--edited' : ''} ${person.photoClass || ''}`.trim()}
           src={person.image}
           alt={displayName}
           loading="lazy"
