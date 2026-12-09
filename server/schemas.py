@@ -316,7 +316,7 @@ class EventSchema(ma.SQLAlchemyAutoSchema):
     title = fields.String(required=True, validate=validate.Length(min=1, max=255))
     start_datetime = fields.DateTime(required=True)
     end_datetime = fields.DateTime()
-    location = fields.String(validate=validate.Length(max=255))
+    location = fields.String(allow_none=True, validate=validate.Length(max=255))
     max_attendees = fields.Integer(validate=validate.Range(min=1))
     isGoogleCalendar = fields.Method('get_is_google_calendar', dump_only=True)
     isReadOnly = fields.Method('get_is_read_only', dump_only=True)
