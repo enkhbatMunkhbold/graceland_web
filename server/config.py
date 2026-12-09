@@ -61,11 +61,16 @@ db = SQLAlchemy(metadata=metadata)
 db.init_app(app)
 
 api = Api(app)
-cors_origins = [
+configured_cors_origins = [
     origin.strip()
     for origin in os.environ.get('CORS_ORIGINS', 'http://localhost:3000').split(',')
     if origin.strip()
 ]
+cors_origins = list(dict.fromkeys([
+    *configured_cors_origins,
+    'https://localhost',
+    'capacitor://localhost',
+]))
 CORS(app, supports_credentials=True, origins=cors_origins)
 bcrypt = Bcrypt(app)
 
