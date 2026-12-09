@@ -43,7 +43,7 @@ function LeadershipCard({ person }) {
   const { t } = useLanguage();
   const displayName = person.nameKey ? t(person.nameKey) : person.name;
   const displayRole = person.roleKey ? t(person.roleKey) : person.role;
-  const hasEditedPortrait = [tamirImage, munkhErdeneImage, dejidsurenImage, enkhbatBoardImage, temuujinImage, zunbilegImage, tsendAuyshImage, goyotsetsegImage, bolorImage, munkhchuluunImage, boldbayarImage, bayarbayasgalanImage].includes(person.image);
+  const hasEditedPortrait = [tamirImage, munkhErdeneImage, dejidsurenImage, enkhbatBoardImage, temuujinImage, zunbilegImage, tsendAuyshImage, goyotsetsegImage, bolorImage, munkhchuluunImage, boldbayarImage, bayarbayasgalanImage, edwardLeeImage].includes(person.image);
 
   return (
     <article className="leadership-card">
