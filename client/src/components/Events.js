@@ -9,6 +9,7 @@ import {
   Landmark,
   MapPin,
   Plus,
+  RefreshCw,
   Ship,
   Sparkles,
   Star,
@@ -204,11 +205,16 @@ function Events() {
   });
   const [jobError, setJobError] = useState('');
   const [jobSaving, setJobSaving] = useState(false);
+  const [googleSyncStatus, setGoogleSyncStatus] = useState(null);
+  const [googleSyncError, setGoogleSyncError] = useState('');
   const eventsRequestId = useRef(0);
 
   const { t, language } = useLanguage();
   const { user } = useContext(UserContext);
   const canManageJobs = Boolean(user?.is_admin || user?.is_staff);
+  const canSyncGoogleCalendar = Boolean(user?.is_admin);
+  const googleSyncRunning = googleSyncStatus?.status === 'running';
+  const googleSyncFailedMessage = t('googleCalendarSyncFailed');
   const selectedDateKey = toDateKey(selectedDate);
 
   const viewYear = viewDate.getFullYear();
@@ -236,6 +242,39 @@ function Events() {
   useEffect(() => {
     loadEvents();
   }, [loadEvents]);
+
+  const startGoogleCalendarSync = async () => {
+    setGoogleSyncError('');
+    try {
+      setGoogleSyncStatus(await api.startGoogleCalendarSync());
+    } catch (syncError) {
+      setGoogleSyncError(syncError.message || googleSyncFailedMessage);
+    }
+  };
+
+  useEffect(() => {
+    if (!canSyncGoogleCalendar || !googleSyncRunning) return undefined;
+    let cancelled = false;
+    const checkStatus = async () => {
+      try {
+        const status = await api.getGoogleCalendarSyncStatus();
+        if (cancelled) return;
+        setGoogleSyncStatus(status);
+        if (status.status === 'completed') loadEvents();
+        if (status.status === 'failed') {
+          setGoogleSyncError(status.error || googleSyncFailedMessage);
+        }
+      } catch (syncError) {
+        if (!cancelled) setGoogleSyncError(syncError.message || googleSyncFailedMessage);
+      }
+    };
+    checkStatus();
+    const timer = window.setInterval(checkStatus, 2000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, [canSyncGoogleCalendar, googleSyncRunning, loadEvents, googleSyncFailedMessage]);
 
   const loadDailyJobs = useCallback(async () => {
     setJobsLoading(true);
@@ -572,6 +611,17 @@ function Events() {
                     </button>
                   </div>
                   <div className="events-calendar-actions">
+                    {canSyncGoogleCalendar && (
+                      <button
+                        type="button"
+                        className="events-sync-btn"
+                        onClick={startGoogleCalendarSync}
+                        disabled={googleSyncRunning}
+                      >
+                        <RefreshCw className={`events-add-icon${googleSyncRunning ? ' events-sync-icon--active' : ''}`} />
+                        {googleSyncRunning ? t('syncingGoogleCalendar') : t('syncGoogleCalendar')}
+                      </button>
+                    )}
                     {canManageJobs && (
                       <button
                         type="button"
@@ -584,6 +634,10 @@ function Events() {
                     )}
                   </div>
                 </div>
+                {canSyncGoogleCalendar && googleSyncStatus?.status === 'completed' && !googleSyncError && (
+                  <p className="events-sync-status" role="status">{t('googleCalendarSyncComplete')}</p>
+                )}
+                {googleSyncError && <p className="events-calendar-error" role="alert">{googleSyncError}</p>}
                 {error && (
                   <p className="events-calendar-error" role="alert">Error loading events: {error}</p>
                 )}

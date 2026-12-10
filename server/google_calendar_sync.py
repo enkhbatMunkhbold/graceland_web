@@ -22,6 +22,14 @@ SOURCE = 'google_calendar'
 _sync_lock = Lock()
 _scheduler_started = False
 _scheduler_stop = ThreadEvent()
+_manual_sync_state_lock = Lock()
+_manual_sync_state = {
+    'status': 'idle',
+    'started_at': None,
+    'finished_at': None,
+    'result': None,
+    'error': None,
+}
 
 
 def _parse_google_datetime(value, is_all_day=False):
@@ -199,6 +207,51 @@ def sync_google_calendar(force=False, full=False):
         raise
     finally:
         _sync_lock.release()
+
+
+def get_async_sync_status():
+    """Return a snapshot of the current admin-triggered sync state."""
+    with _manual_sync_state_lock:
+        return dict(_manual_sync_state)
+
+
+def start_async_sync(app):
+    """Start a forced Google Calendar sync without blocking the request."""
+    with _manual_sync_state_lock:
+        if _manual_sync_state['status'] == 'running':
+            return False, dict(_manual_sync_state)
+        _manual_sync_state.update({
+            'status': 'running',
+            'started_at': datetime.utcnow().isoformat() + 'Z',
+            'finished_at': None,
+            'result': None,
+            'error': None,
+        })
+
+    def run():
+        try:
+            with app.app_context():
+                result = sync_google_calendar(force=True)
+            update = {
+                'status': 'completed',
+                'result': result,
+                'error': None,
+            }
+        except Exception as error:
+            app.logger.warning('Admin Google Calendar synchronization failed: %s', error)
+            update = {
+                'status': 'failed',
+                'result': None,
+                'error': str(error)[:500],
+            }
+        with _manual_sync_state_lock:
+            _manual_sync_state.update({
+                **update,
+                'finished_at': datetime.utcnow().isoformat() + 'Z',
+            })
+
+    Thread(target=run, name='admin-google-calendar-sync', daemon=True).start()
+    return True, get_async_sync_status()
 
 
 def start_hourly_sync(app):

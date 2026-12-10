@@ -211,6 +211,7 @@
 }
 
 .events-today-btn,
+.events-sync-btn,
 .events-add-btn {
   border: none;
   border-radius: 0.5rem;
@@ -228,6 +229,34 @@
 
 .events-today-btn:hover {
   background: rgba(255, 255, 255, 0.35);
+}
+
+.events-sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.events-sync-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.events-sync-btn:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.events-sync-icon--active {
+  animation: events-calendar-spin 0.9s linear infinite;
+}
+
+.events-sync-status {
+  margin: 0.65rem 0 0;
+  color: #dcfce7;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .events-add-btn {
@@ -981,6 +1010,7 @@
   }
 
   .events-today-btn,
+  .events-sync-btn,
   .events-add-btn {
     flex: 1 1 8rem;
     justify-content: center;

@@ -182,6 +182,25 @@ export const api = {
     return data.events || [];
   },
 
+  startGoogleCalendarSync: async () => {
+    const response = await fetch(`${API_BASE_URL}/google-calendar/sync`, {
+      method: 'POST',
+      credentials: 'include',
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || 'Failed to start Google Calendar sync.');
+    return data;
+  },
+
+  getGoogleCalendarSyncStatus: async () => {
+    const response = await fetch(`${API_BASE_URL}/google-calendar/sync`, {
+      credentials: 'include',
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || 'Failed to check Google Calendar sync.');
+    return data;
+  },
+
   getDailyJobs: async (date) => {
     const params = new URLSearchParams({ date });
     const response = await fetch(`${API_BASE_URL}/daily-jobs?${params}`);

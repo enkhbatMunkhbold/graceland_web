@@ -1,4 +1,5 @@
 from datetime import datetime
+from threading import Event as ThreadEvent
 from unittest import TestCase, main
 from unittest.mock import patch
 
@@ -80,6 +81,37 @@ class GoogleCalendarSyncTest(TestCase):
 
         self.assertEqual(result['deleted'], 1)
         self.assertEqual(models.Event.query.count(), 0)
+
+    def test_async_sync_starts_once_and_reports_completion(self):
+        entered = ThreadEvent()
+        release = ThreadEvent()
+
+        def fake_sync(force=False):
+            self.assertTrue(force)
+            entered.set()
+            release.wait(1)
+            return {'created': 2, 'updated': 1}
+
+        with patch.object(sync, 'sync_google_calendar', side_effect=fake_sync):
+            started, status = sync.start_async_sync(self.app)
+            self.assertTrue(started)
+            self.assertEqual(status['status'], 'running')
+            self.assertTrue(entered.wait(1))
+
+            duplicate_started, duplicate_status = sync.start_async_sync(self.app)
+            self.assertFalse(duplicate_started)
+            self.assertEqual(duplicate_status['status'], 'running')
+
+            release.set()
+            for _ in range(100):
+                status = sync.get_async_sync_status()
+                if status['status'] != 'running':
+                    break
+                ThreadEvent().wait(0.01)
+
+        self.assertEqual(status['status'], 'completed')
+        self.assertEqual(status['result'], {'created': 2, 'updated': 1})
+        self.assertIsNone(status['error'])
 
 
 if __name__ == '__main__':

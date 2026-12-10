@@ -30,12 +30,12 @@ const administration = [
 const ministryLeaders = [
   { name: 'Temuujin Ganbaatar', nameKey: 'leadershipNameTemuujinGanbaatar', role: 'Worship Ministry', roleKey: 'leadershipWorshipMinistry', image: temuujinImage, splitName: true },
   { name: 'Enkhbat Munkhbold', nameKey: 'leadershipNameEnkhbatMunkhbold', role: "Men's Ministry", roleKey: 'leadershipMensMinistry', image: enkhbatBoardImage, photoClass: 'leadership-photo--enkhbat', splitName: true },
-  { name: 'Tsend-Auysh Buyanbat', nameKey: 'leadershipNameTsendAuyshBuyanbat', role: 'Church Supply Ministry', roleKey: 'leadershipChurchSupplyMinistry', image: tsendAuyshImage, photoClass: 'leadership-photo--tsend-auysh', splitName: true },
+  { name: 'Tsend-Auysh Buyanbat', nameKey: 'leadershipNameTsendAuyshBuyanbat', role: 'Meal Ministry', roleKey: 'leadershipMealMinistry', image: tsendAuyshImage, photoClass: 'leadership-photo--tsend-auysh', splitName: true },
   { name: 'Goyotsetseg Davgadorj', nameKey: 'leadershipNameGoyotsetsegDavgadorj', role: "Women's Ministry", roleKey: 'leadershipWomensMinistry', image: goyotsetsegImage, photoClass: 'leadership-photo--goyotsetseg', splitName: true },
   { name: 'Bolor Ganbold', nameKey: 'leadershipNameBolorGanbold', role: "Children's Ministry", roleKey: 'leadershipChildrensMinistry', image: bolorImage, photoClass: 'leadership-photo--bolor', splitName: true },
   { name: 'Munkhchuluun Chuluunkhuu', nameKey: 'leadershipNameMunkhchuluunChuluunkhuu', role: 'Choir Ministry', roleKey: 'leadershipChoirMinistry', image: munkhchuluunImage, photoClass: 'leadership-photo--munkhchuluun', splitName: true },
   { name: 'Boldbayar Purevdorj', nameKey: 'leadershipNameBoldbayarPurevdorj', role: 'Youth Ministry', roleKey: 'leadershipYouthMinistry', image: boldbayarImage, photoClass: 'leadership-photo--boldbayar', splitName: true },
-  { name: 'Bayarbayasgalan Dorjgochoo', nameKey: 'leadershipNameBayarbayasgalanDorjgochoo', role: 'Kitchen Ministry', roleKey: 'leadershipKitchenMinistry', image: bayarbayasgalanImage, photoClass: 'leadership-photo--bayarbayasgalan', splitName: true },
+  { name: 'Bayarbayasgalan Dorjgochoo', nameKey: 'leadershipNameBayarbayasgalanDorjgochoo', role: 'Tea Fellowship', roleKey: 'leadershipTeaFellowship', image: bayarbayasgalanImage, photoClass: 'leadership-photo--bayarbayasgalan', splitName: true },
   { name: 'Edward Lee', nameKey: 'leadershipNameEdwardLee', role: 'Young Adult Ministry', roleKey: 'leadershipYoungAdultMinistry', image: edwardLeeImage, photoClass: 'leadership-photo--edward', splitName: true },
 ];
 

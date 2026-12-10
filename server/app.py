@@ -17,6 +17,7 @@ from flask_migrate import Migrate
 from werkzeug.utils import safe_join
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy import or_
+from sqlalchemy.orm import selectinload
 from marshmallow.exceptions import ValidationError
 from datetime import datetime, date, timedelta, timezone
 from urllib.request import urlopen, Request
@@ -43,7 +44,11 @@ from ministry_document_import import (
     import_ministry_document,
     ministry_document_allowed,
 )
-from google_calendar_sync import start_hourly_sync, sync_google_calendar
+from google_calendar_sync import (
+    get_async_sync_status,
+    start_async_sync,
+    start_hourly_sync,
+)
 from email_delivery import send_password_reset_code
 
 # Initialize Flask-Migrate
@@ -1103,13 +1108,9 @@ api.add_resource(GroupMembers, '/groups/<int:group_id>/members')
 
 class Events(Resource):
     def get(self):
-        try:
-            sync_google_calendar()
-        except Exception as error:
-            app.logger.warning('Unable to refresh Google Calendar events: %s', error)
         month = request.args.get('month', type=int)
         year = request.args.get('year', type=int)
-        query = models.Event.query
+        query = models.Event.query.options(selectinload(models.Event.registrations))
 
         if month and year:
             month_start = datetime(year, month, 1)
@@ -1596,10 +1597,11 @@ class GoogleCalendarEvents(Resource):
             month = request.args.get('month', default=now.month, type=int)
             if not 1 <= month <= 12 or not 1970 <= year <= 2100:
                 return {'error': 'Invalid calendar range.'}, 400
-            sync_google_calendar()
             month_start = datetime(year, month, 1)
             month_end = datetime(year + (month == 12), 1 if month == 12 else month + 1, 1)
-            events = models.Event.query.filter(
+            events = models.Event.query.options(
+                selectinload(models.Event.registrations)
+            ).filter(
                 models.Event.source == 'google_calendar',
                 models.Event.start_datetime >= month_start,
                 models.Event.start_datetime < month_end,
@@ -1611,6 +1613,24 @@ class GoogleCalendarEvents(Resource):
 
 
 api.add_resource(GoogleCalendarEvents, '/google-calendar/events')
+
+
+class GoogleCalendarSync(Resource):
+    def get(self):
+        user = _get_current_user()
+        if not user or not user_is_admin(user):
+            return {'error': 'Admin access required'}, 403
+        return get_async_sync_status(), 200
+
+    def post(self):
+        user = _get_current_user()
+        if not user or not user_is_admin(user):
+            return {'error': 'Admin access required'}, 403
+        started, status = start_async_sync(app)
+        return status, 202 if started or status['status'] == 'running' else 200
+
+
+api.add_resource(GoogleCalendarSync, '/google-calendar/sync')
 
 
 def _facebook_video_embed_url(permalink_url):
