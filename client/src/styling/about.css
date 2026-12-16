@@ -1,39 +1,53 @@
 .about-section {
-  padding: 3rem 1rem 4rem;
+  padding: clamp(2rem, 5vw, 4.5rem) 1rem clamp(3rem, 7vw, 6rem);
   min-height: 100vh;
-  background-color: #eaf1e8;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(114, 189, 75, 0.14), transparent 30rem),
+    #f3f6f0;
   color: #263b2c;
   position: relative;
 }
 
 .history-document {
-  width: min(100%, 816px);
+  box-sizing: border-box;
+  width: min(100%, 920px);
   margin: 0 auto;
-  color: #1f2922;
-  font-family: Aptos, Calibri, Arial, sans-serif;
-  font-size: 18px;
-  line-height: 1.15;
+  padding: clamp(1.4rem, 4.5vw, 4rem);
+  border: 1px solid rgba(38, 59, 44, 0.1);
+  border-radius: 0.75rem;
+  background: #fffefb;
+  box-shadow: 0 1.4rem 3.8rem rgba(38, 59, 44, 0.11);
+  color: #263129;
+  font-family: Aptos, Calibri, 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.68;
   text-align: left;
 }
 
-.history-document h1,
-.history-document h2 {
-  margin: 0 0 0.7rem;
+.history-document h1 {
+  margin: 0 0 clamp(1.5rem, 4vw, 2.8rem);
   color: #263b2c;
   font-family: inherit;
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
 }
 
 .history-document h2 {
   clear: both;
-  padding-top: 0.15rem;
-  font-size: 1.3rem;
+  margin: 0 0 1rem;
+  padding-top: clamp(1.7rem, 4vw, 3rem);
+  color: #263b2c;
+  font-family: inherit;
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
 }
 
 .history-document p {
-  margin: 0 0 0.7rem;
+  margin: 0 0 1.15rem;
 }
 
 .history-document p::after {
@@ -44,24 +58,28 @@
 
 .history-image {
   float: left;
-  width: 230px;
+  width: min(42%, 310px);
   height: auto;
-  margin: 0 1rem 0.35rem 0;
+  margin: 0.35rem clamp(1rem, 3vw, 1.8rem) 0.8rem 0;
+  border-radius: 0.45rem;
+  box-shadow: 0 0.65rem 1.5rem rgba(31, 41, 34, 0.16);
 }
 
 @media (max-width: 620px) {
   .about-section {
-    padding: 2rem 1rem 3rem;
+    padding: 1rem 0.75rem 2.5rem;
   }
 
   .history-document {
-    line-height: 1.35;
+    padding: 1.25rem;
+    border-radius: 0.55rem;
+    line-height: 1.58;
   }
 
   .history-image {
     float: none;
     width: 100%;
-    margin: 0 0 0.85rem;
+    margin: 0.2rem 0 1rem;
   }
 }
 
