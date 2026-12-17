@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import Header from './components/Header';
 import Home from './components/Home';
 import AboutUs from './components/AboutUs';
+import AboutChurch from './components/AboutChurch';
 import OurStory from './components/OurStory';
 import OurBeliefs from './components/OurBeliefs';
 import Events from './components/Events';
@@ -52,6 +53,7 @@ function AppContent() {
           <Routes>
             <Route path="/home" element={<Home />} />
             <Route path="/about" element={<AboutUs />} />
+            <Route path="/about/church" element={<AboutChurch />} />
             <Route path="/about/us" element={<Navigate to="/about" replace />} />
             <Route path="/about/story" element={<OurStory />} />
             <Route path="/about/beliefs" element={<OurBeliefs />} />
@@ -78,6 +80,7 @@ function AppContent() {
             <Route path="/" element={<Navigate to="/home" replace />} />
             <Route path="/home" element={<Home />} />
             <Route path="/about" element={<AboutUs />} />
+            <Route path="/about/church" element={<AboutChurch />} />
             <Route path="/about/us" element={<Navigate to="/about" replace />} />
             <Route path="/about/story" element={<OurStory />} />
             <Route path="/about/beliefs" element={<OurBeliefs />} />
