@@ -35,6 +35,18 @@ const toDateKey = date => {
   return `${year}-${month}-${day}`;
 };
 
+const announcementPosterName = item => {
+  if (item.alt?.trim()) return item.alt.trim();
+  const mediaPath = (item.mediaUrl || '').split('?')[0];
+  const filename = mediaPath.split('/').filter(Boolean).pop();
+  if (!filename) return 'Published poster';
+  try {
+    return decodeURIComponent(filename);
+  } catch {
+    return filename;
+  }
+};
+
 function AdminDashboard() {
   const navigate = useNavigate();
   const { t, language } = useLanguage();
@@ -216,9 +228,11 @@ function AdminDashboard() {
     setAnnouncementMessage('');
     try {
       const existingItems = announcement.items || (announcement.mediaUrl ? [announcement] : []);
+      const remainingItems = existingItems.filter((_, itemIndex) => itemIndex !== index);
       const next = {
         ...announcement,
-        items: existingItems.filter((_, itemIndex) => itemIndex !== index),
+        enabled: remainingItems.length > 0 ? announcement.enabled : false,
+        items: remainingItems,
         mediaUrl: '',
       };
       const saved = await api.updateHomeAnnouncement(next);
@@ -491,7 +505,7 @@ function AdminDashboard() {
                   {((announcement.items?.length || announcement.mediaUrl) || announcementFiles.length > 0) && <div className="admin-field-wide admin-announcement-poster-list">
                     {(announcement.items || (announcement.mediaUrl ? [announcement] : [])).map((item, index) => (
                       <div key={`${item.mediaUrl}-${index}`}>
-                        <span>Published poster {index + 1}</span>
+                        <span>{announcementPosterName(item)}</span>
                         <button
                           type="button"
                           disabled={announcementBusy}
