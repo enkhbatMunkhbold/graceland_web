@@ -617,7 +617,7 @@ export const translations = {
     aboutUs: 'Удирдлага',
     aboutChurch: 'Цуглааны тухай',
     ourStory: 'Бидний түүх',
-    ourBeliefs: 'Манай итгэл',
+    ourBeliefs: 'Бидний итгэл',
     aboutUsContent: 'Манай сүмийн удирдлагатай танилцана уу.',
     leadershipBoard: 'Удирдах Зөвлөл',
     leadershipAdministration: 'Захиргаа',
