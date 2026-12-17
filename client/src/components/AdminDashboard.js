@@ -210,6 +210,27 @@ function AdminDashboard() {
     setAnnouncementMessage('');
   };
 
+  const removePublishedAnnouncementPoster = async index => {
+    if (!window.confirm('Remove this published poster?')) return;
+    setAnnouncementBusy(true);
+    setAnnouncementMessage('');
+    try {
+      const existingItems = announcement.items || (announcement.mediaUrl ? [announcement] : []);
+      const next = {
+        ...announcement,
+        items: existingItems.filter((_, itemIndex) => itemIndex !== index),
+        mediaUrl: '',
+      };
+      const saved = await api.updateHomeAnnouncement(next);
+      setAnnouncement(saved);
+      setAnnouncementMessage('Published poster removed successfully.');
+    } catch (announcementError) {
+      setAnnouncementMessage(announcementError.message || 'Unable to remove the published poster.');
+    } finally {
+      setAnnouncementBusy(false);
+    }
+  };
+
   const saveAnnouncement = async event => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -471,11 +492,11 @@ function AdminDashboard() {
                     {(announcement.items || (announcement.mediaUrl ? [announcement] : [])).map((item, index) => (
                       <div key={`${item.mediaUrl}-${index}`}>
                         <span>Published poster {index + 1}</span>
-                        <button type="button" onClick={() => setAnnouncement(current => ({
-                          ...current,
-                          items: (current.items || (current.mediaUrl ? [current] : [])).filter((_, itemIndex) => itemIndex !== index),
-                          mediaUrl: '',
-                        }))}>Remove</button>
+                        <button
+                          type="button"
+                          disabled={announcementBusy}
+                          onClick={() => removePublishedAnnouncementPoster(index)}
+                        >Remove</button>
                       </div>
                     ))}
                     {announcementFiles.map((file, index) => (
