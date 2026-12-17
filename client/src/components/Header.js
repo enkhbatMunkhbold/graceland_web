@@ -52,9 +52,9 @@ function Header() {
 
   const aboutSubItems = [
     { label: t('aboutChurch'), href: '/about/church', isRoute: true },
+    { label: t('ourBeliefs'), href: '/about/beliefs', isRoute: true },
     { label: t('aboutUs'), href: '/about', isRoute: true },
     { label: t('ourStory'), href: '/about/story', isRoute: true },
-    { label: t('ourBeliefs'), href: '/about/beliefs', isRoute: true },
   ];
 
   const communitySubItems = [
