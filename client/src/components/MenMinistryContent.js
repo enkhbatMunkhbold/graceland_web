@@ -22,10 +22,10 @@ const content = {
 };
 
 const sections = [
-  { image: '/images/ministries/men/fathers-fellowship.jpg', imageWidth: 199, paragraphs: [0] },
-  { image: '/images/ministries/men/navajo-partnership.jpg', imageWidth: 199, paragraphs: [1, 2] },
-  { image: '/images/ministries/men/navajo-visit.jpg', imageWidth: 215, paragraphs: [3, 4] },
-  { image: '/images/ministries/men/mens-ministry-gathering.jpg', imageWidth: 208, paragraphs: [5, 6] },
+  { image: '/images/ministries/men/fathers-fellowship.jpg', imageWidth: 218.9, paragraphs: [0] },
+  { image: '/images/ministries/men/navajo-partnership.jpg', imageWidth: 218.9, paragraphs: [1, 2] },
+  { image: '/images/ministries/men/navajo-visit.jpg', imageWidth: 236.5, paragraphs: [3, 4] },
+  { image: '/images/ministries/men/mens-ministry-gathering.jpg', imageWidth: 228.8, paragraphs: [5, 6] },
 ];
 
 function MenMinistryContent() {
